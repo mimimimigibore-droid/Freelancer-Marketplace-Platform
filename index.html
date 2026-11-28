@@ -1,0 +1,981 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Marketplace - Connect with Top Freelancers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     <header>
+        <img src="Snapchat-1207202175.jpg" alt="Freelancer Marketplace banner" class="banner-image">
+     </header>
+     <button class="floating-sidebar-toggle" type="button" aria-label="Open sidebar navigation" onclick="toggleSidebar()">
+         <i class="fas fa-bars"></i>
+     </button>
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="nav-container">
+            <button class="sidebar-toggle" type="button" aria-label="Open sidebar navigation" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="#" class="nav-logo">
+                <i class="fas fa-briefcase"></i>
+                <span> Freelance Marketplace</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#jobs" class="nav-link">Find Jobs</a></li>
+                <li><a href="#freelancers" class="nav-link">Freelancers</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+            </ul>
+            <div class="nav-auth">
+                <button class="btn btn-outline" onclick="showModal('login')">Sign In</button>
+                <button class="btn btn-primary" onclick="showModal('register')">Join Now</button>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+        <div class="sidebar-header">
+            <span>Navigation</span>
+            <button class="sidebar-close" type="button" aria-label="Close sidebar navigation">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <p class="sidebar-section-title">Workspace</p>
+            <a href="#home" class="sidebar-link active"><i class="fas fa-house"></i><span>Dashboard</span></a>
+            <a href="#jobs" class="sidebar-link"><i class="fas fa-magnifying-glass"></i><span>Find Projects</span></a>
+            <a href="#jobs" class="sidebar-link"><i class="fas fa-folder-open"></i><span>My Projects</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="applications"><i class="fas fa-paper-plane"></i><span>My Proposals</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="clients"><i class="fas fa-users"></i><span>My Clients</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="messages"><i class="fas fa-comments"></i><span>Messages</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="payments"><i class="fas fa-wallet"></i><span>Payments &amp; Earnings</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="reviews"><i class="fas fa-star"></i><span>Reviews &amp; Ratings</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="notifications"><i class="fas fa-bell"></i><span>Notifications</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="profile"><i class="fas fa-user"></i><span>My Profile</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="settings"><i class="fas fa-gear"></i><span>Settings</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="help"><i class="fas fa-circle-question"></i><span>Help &amp; Support</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="signin"><i class="fas fa-right-to-bracket"></i><span>Sign In</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="register"><i class="fas fa-user-plus"></i><span>Join Now</span></a>
+            <a href="#" class="sidebar-link sidebar-link-danger" data-sidebar-action="logout"><i class="fas fa-right-from-bracket"></i><span>Logout</span></a>
+
+            <p class="sidebar-section-title sidebar-admin-title">Administration</p>
+            <a href="#" class="sidebar-link" data-sidebar-action="admin-overview"><i class="fas fa-chart-line"></i><span>Overview</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="manage-users"><i class="fas fa-user-shield"></i><span>Manage Users</span></a>
+            <a href="#jobs" class="sidebar-link"><i class="fas fa-list-check"></i><span>Manage Projects</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="manage-proposals"><i class="fas fa-file-signature"></i><span>Manage Proposals</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="manage-contracts"><i class="fas fa-file-contract"></i><span>Manage Contracts</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="manage-payments"><i class="fas fa-money-check-dollar"></i><span>Manage Payments</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="disputes"><i class="fas fa-scale-balanced"></i><span>Disputes &amp; Reports</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="manage-reviews"><i class="fas fa-ranking-star"></i><span>Manage Reviews</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="send-notifications"><i class="fas fa-bullhorn"></i><span>Send Notifications</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="analytics"><i class="fas fa-chart-pie"></i><span>Reports &amp; Analytics</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="system-settings"><i class="fas fa-sliders"></i><span>System Settings</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="roles"><i class="fas fa-user-lock"></i><span>Roles &amp; Permissions</span></a>
+            <a href="#" class="sidebar-link" data-sidebar-action="activity-logs"><i class="fas fa-clock-rotate-left"></i><span>Activity Logs</span></a>
+        </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Find Top Freelancers for Your Projects</h1>
+            <p>Connect with skilled professionals worldwide. Post jobs, hire talent, and get work done efficiently.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" onclick="scrollToSection('jobs')">Find Work</button>
+                <button class="btn btn-outline btn-lg" onclick="showModal('post-job')">Post a Job</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Active Jobs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">120K+</span>
+                    <span class="stat-label">Freelancers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">195+</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">ETB 2M+</span>
+                    <span class="stat-label">Paid Out</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" alt="Team collaboration">
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <div class="search-input-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for jobs, skills, or freelancers...">
+                </div>
+                <div class="search-select-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="location-select">
+                        <option value="">All Locations</option>
+                        <option value="remote">ðŸŒ Remote / Anywhere</option>
+                        <optgroup label="ðŸ‡ºðŸ‡¸ North America">
+                            <option value="us">ðŸ‡ºðŸ‡¸ United States</option>
+                            <option value="ca">ðŸ‡¨ðŸ‡¦ Canada</option>
+                            <option value="mx">ðŸ‡²ðŸ‡½ Mexico</option>
+                        </optgroup>
+                        <optgroup label="ðŸ‡ªðŸ‡º Europe">
+                            <option value="uk">ðŸ‡¬ðŸ‡§ United Kingdom</option>
+                            <option value="de">ðŸ‡©ðŸ‡ª Germany</option>
+                            <option value="fr">ðŸ‡«ðŸ‡· France</option>
+                            <option value="nl">ðŸ‡³ðŸ‡± Netherlands</option>
+                            <option value="es">ðŸ‡ªðŸ‡¸ Spain</option>
+                            <option value="it">ðŸ‡®ðŸ‡¹ Italy</option>
+                            <option value="ch">ðŸ‡¨ðŸ‡­ Switzerland</option>
+                            <option value="se">ðŸ‡¸ðŸ‡ª Sweden</option>
+                            <option value="no">ðŸ‡³ðŸ‡´ Norway</option>
+                            <option value="at">ðŸ‡¦ðŸ‡¹ Austria</option>
+                            <option value="dk">ðŸ‡©ðŸ‡° Denmark</option>
+                            <option value="pt">ðŸ‡µðŸ‡¹ Portugal</option>
+                            <option value="pl">ðŸ‡µðŸ‡± Poland</option>
+                            <option value="gr">ðŸ‡¬ðŸ‡· Greece</option>
+                            <option value="ua">ðŸ‡ºðŸ‡¦ Ukraine</option>
+                        </optgroup>
+                        <optgroup label="ðŸŒ Africa">
+                            <option value="et">ðŸ‡ªðŸ‡¹ Ethiopia</option>
+                            <option value="eg">ðŸ‡ªðŸ‡¬ Egypt</option>
+                            <option value="ng">ðŸ‡³ðŸ‡¬ Nigeria</option>
+                            <option value="za">ðŸ‡¿ðŸ‡¦ South Africa</option>
+                            <option value="ke">ðŸ‡°ðŸ‡ª Kenya</option>
+                            <option value="gh">ðŸ‡¬ðŸ‡­ Ghana</option>
+                            <option value="tz">ðŸ‡¹ðŸ‡¿ Tanzania</option>
+                            <option value="ug">ðŸ‡ºðŸ‡¬ Uganda</option>
+                            <option value="zm">ðŸ‡¿ðŸ‡² Zambia</option>
+                            <option value="zw">ðŸ‡¿ðŸ‡¼ Zimbabwe</option>
+                        </optgroup>
+                        <optgroup label="ðŸ‡¨ðŸ‡³ Asia">
+                            <option value="in">ðŸ‡®ðŸ‡³ India</option>
+                            <option value="cn">ðŸ‡¨ðŸ‡³ China</option>
+                            <option value="jp">ðŸ‡¯ðŸ‡µ Japan</option>
+                            <option value="sg">ðŸ‡¸ðŸ‡¬ Singapore</option>
+                            <option value="kr">ðŸ‡°ðŸ‡· South Korea</option>
+                            <option value="id">ðŸ‡®ðŸ‡© Indonesia</option>
+                            <option value="ph">ðŸ‡µðŸ‡­ Philippines</option>
+                            <option value="th">ðŸ‡¹ðŸ‡­ Thailand</option>
+                            <option value="vn">ðŸ‡»ðŸ‡³ Vietnam</option>
+                            <option value="bd">ðŸ‡§ðŸ‡© Bangladesh</option>
+                            <option value="pk">ðŸ‡µðŸ‡° Pakistan</option>
+                        </optgroup>
+                        <optgroup label="ðŸŒ Middle East">
+                            <option value="ae">ðŸ‡¦ðŸ‡ª UAE</option>
+                            <option value="sa">ðŸ‡¸ðŸ‡¦ Saudi Arabia</option>
+                            <option value="tr">ðŸ‡¹ðŸ‡· Turkey</option>
+                        </optgroup>
+                        <optgroup label="ðŸŒ Oceania">
+                            <option value="au">ðŸ‡¦ðŸ‡º Australia</option>
+                            <option value="nz">ðŸ‡³ðŸ‡¿ New Zealand</option>
+                        </optgroup>
+                        <optgroup label="ðŸŒŽ South America">
+                            <option value="br">ðŸ‡§ðŸ‡· Brazil</option>
+                            <option value="ar">ðŸ‡¦ðŸ‡· Argentina</option>
+                            <option value="co">ðŸ‡¨ðŸ‡´ Colombia</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-search" onclick="searchJobs()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('development')">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>1,240 jobs</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('design')">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Design & Creative</h3>
+                    <p>856 jobs</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('writing')">
+                    <div class="category-icon">
+                        <i class="fas fa-pen"></i>
+                    </div>
+                    <h3>Writing & Content</h3>
+                    <p>643 jobs</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('marketing')">
+                    <div class="category-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Marketing</h3>
+                    <p>521 jobs</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('mobile')">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Development</h3>
+                    <p>438 jobs</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('data')">
+                    <div class="category-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Science</h3>
+                    <p>312 jobs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section id="jobs" class="jobs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Jobs</h2>
+                <a href="#" class="view-all">View All Jobs <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="jobs-grid" id="jobs-container">
+                <!-- Jobs will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Freelancers Section -->
+    <section id="freelancers" class="freelancers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Top Freelancers</h2>
+                <a href="#" class="view-all">View All Freelancers <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="freelancers-grid" id="freelancers-container">
+                <!-- Freelancers will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Post a Job</h3>
+                    <p>Tell us about your project and the skills you're looking for.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Hire Talent</h3>
+                    <p>Browse freelancer profiles, reviews, and proposals.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Get Work Done</h3>
+                    <p>Collaborate efficiently and pay securely through our platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="admin-dashboard admin-only" hidden>
+        <div class="container">
+            <div class="admin-dashboard-header">
+                <div>
+                    <span class="admin-eyebrow"><i class="fas fa-shield-halved"></i> Administration</span>
+                    <h2>Admin Dashboard</h2>
+                    <p>Monitor marketplace activity, users, projects, and payments from one place.</p>
+                </div>
+                <button class="btn btn-primary" type="button" onclick="alert('Dashboard data refreshed.')">
+                    <i class="fas fa-arrows-rotate"></i> Refresh Data
+                </button>
+            </div>
+
+            <div class="admin-stat-grid">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon purple"><i class="fas fa-users"></i></div>
+                    <div><span>Total Users</span><strong>12,486</strong><small class="stat-positive"><i class="fas fa-arrow-up"></i> 8.2% this month</small></div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon cyan"><i class="fas fa-folder-open"></i></div>
+                    <div><span>Active Projects</span><strong>1,842</strong><small class="stat-positive"><i class="fas fa-arrow-up"></i> 12.5% this month</small></div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon amber"><i class="fas fa-money-bill-wave"></i></div>
+                    <div><span>Total Revenue</span><strong>ETB 284,650</strong><small class="stat-positive"><i class="fas fa-arrow-up"></i> 6.4% this month</small></div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon green"><i class="fas fa-handshake"></i></div>
+                    <div><span>Completed Contracts</span><strong>8,921</strong><small class="stat-positive"><i class="fas fa-arrow-up"></i> 10.1% this month</small></div>
+                </div>
+            </div>
+
+            <div class="admin-dashboard-grid">
+                <div class="admin-panel admin-chart-panel">
+                    <div class="admin-panel-heading">
+                        <div><h3>Marketplace Overview</h3><span>Revenue performance for the last 6 months</span></div>
+                        <select aria-label="Revenue period"><option>Last 6 months</option><option>Last 12 months</option></select>
+                    </div>
+                    <div class="admin-chart" aria-label="Revenue chart">
+                        <div class="chart-bars">
+                            <span style="height: 42%"><b>ETB 32k</b></span>
+                            <span style="height: 58%"><b>ETB 45k</b></span>
+                            <span style="height: 51%"><b>ETB 40k</b></span>
+                            <span style="height: 72%"><b>ETB 56k</b></span>
+                            <span style="height: 68%"><b>ETB 52k</b></span>
+                            <span style="height: 88%"><b>ETB 68k</b></span>
+                        </div>
+                        <div class="chart-labels"><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
+                    </div>
+                </div>
+                <div class="admin-panel">
+                    <div class="admin-panel-heading"><div><h3>Recent Activity</h3><span>Latest platform events</span></div><a href="#" onclick="alert('Full activity log coming soon.'); return false;">View all</a></div>
+                    <ul class="admin-activity-list">
+                        <li><i class="fas fa-user-plus"></i><div><strong>New user registered</strong><span>Samuel Tadesse joined as a freelancer</span></div><time>12 min ago</time></li>
+                        <li><i class="fas fa-file-circle-check"></i><div><strong>Project approved</strong><span>Mobile Banking App is now live</span></div><time>34 min ago</time></li>
+                        <li><i class="fas fa-money-bill-transfer"></i><div><strong>Payment processed</strong><span>ETB 2,450 paid to a freelancer</span></div><time>1 hr ago</time></li>
+                        <li><i class="fas fa-flag"></i><div><strong>Report received</strong><span>A contract dispute needs review</span></div><time>2 hrs ago</time></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="admin-panel admin-table-panel">
+                <div class="admin-panel-heading"><div><h3>Projects Requiring Attention</h3><span>Review recently submitted marketplace projects</span></div><button class="btn btn-outline" type="button" onclick="scrollToSection('jobs')">Manage Projects</button></div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>Project</th><th>Client</th><th>Budget</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Mobile Banking App</strong><small>Mobile Development</small></td><td>FinanceFlow</td><td>ETB 2,500 - 4,000</td><td><span class="admin-status pending">Pending review</span></td><td><button class="admin-action" type="button" onclick="alert('Project review opened.')">Review</button></td></tr>
+                            <tr><td><strong>E-commerce Platform</strong><small>Web Development</small></td><td>TechStore Inc</td><td>ETB 3,000 - 5,000</td><td><span class="admin-status approved">Approved</span></td><td><button class="admin-action" type="button" onclick="alert('Project details opened.')">View</button></td></tr>
+                            <tr><td><strong>Predictive Analytics</strong><small>Data Science</small></td><td>DataDriven Corp</td><td>ETB 4,000 - 7,000</td><td><span class="admin-status flagged">Flagged</span></td><td><button class="admin-action" type="button" onclick="alert('Project report opened.')">Resolve</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Get Started?</h2>
+                <p>Join thousands of businesses and freelancers working together</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-white" onclick="showModal('register')">Create Free Account</button>
+                    <button class="btn btn-outline-white" onclick="scrollToSection('jobs')">Browse Jobs</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-briefcase"></i>
+                        <span>FreelanceHub</span>
+                    </a>
+                    <p>Connecting businesses with top freelance talent worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@AsinakechGiboreGibore" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="footer-contact">
+                        <a href="mailto:asinakechgiboregibore@gmail.com">
+                            <i class="fas fa-envelope"></i> asinakechgiboregibore@gmail.com
+                        </a>
+                        <a href="https://t.me/AsitSoftwareTechnology" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-telegram"></i> t.me/AsitSoftwareTechnology
+                        </a>
+                        <a href="https://t.me/AsitWebdeveloper" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-telegram"></i> t.me/AsitWebdeveloper
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>For Clients</h4>
+                    <ul>
+                        <li><a href="#">How to Hire</a></li>
+                        <li><a href="#">Talent Marketplace</a></li>
+                        <li><a href="#">Project Catalog</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>For Freelancers</h4>
+                    <ul>
+                        <li><a href="#">How to Find Work</a></li>
+                        <li><a href="#">Direct Contracts</a></li>
+                        <li><a href="#">Find Jobs</a></li>
+                        <li><a href="#">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Help & Support</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FreelanceHub. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal('login')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Sign In</h2>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#" onclick="switchModal('login', 'register')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal('register')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Create Account</h2>
+            <form id="register-form" onsubmit="handleRegister(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" required placeholder="First name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" required placeholder="Last name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Create password">
+                </div>
+                <div class="form-group">
+                    <label>Country</label>
+                    <select id="register-country" class="form-select" required>
+                        <option value="">Select your country</option>
+                        <option value="af">ðŸ‡¦ðŸ‡« Afghanistan</option>
+                        <option value="al">ðŸ‡¦ðŸ‡± Albania</option>
+                        <option value="dz">ðŸ‡©ðŸ‡¿ Algeria</option>
+                        <option value="ar">ðŸ‡¦ðŸ‡· Argentina</option>
+                        <option value="au">ðŸ‡¦ðŸ‡º Australia</option>
+                        <option value="at">ðŸ‡¦ðŸ‡¹ Austria</option>
+                        <option value="bd">ðŸ‡§ðŸ‡© Bangladesh</option>
+                        <option value="be">ðŸ‡§ðŸ‡ª Belgium</option>
+                        <option value="br">ðŸ‡§ðŸ‡· Brazil</option>
+                        <option value="ca">ðŸ‡¨ðŸ‡¦ Canada</option>
+                        <option value="cn">ðŸ‡¨ðŸ‡³ China</option>
+                        <option value="co">ðŸ‡¨ðŸ‡´ Colombia</option>
+                        <option value="dk">ðŸ‡©ðŸ‡° Denmark</option>
+                        <option value="eg">ðŸ‡ªðŸ‡¬ Egypt</option>
+                        <option value="et">ðŸ‡ªðŸ‡¹ Ethiopia</option>
+                        <option value="fi">ðŸ‡«ðŸ‡® Finland</option>
+                        <option value="fr">ðŸ‡«ðŸ‡· France</option>
+                        <option value="de">ðŸ‡©ðŸ‡ª Germany</option>
+                        <option value="gh">ðŸ‡¬ðŸ‡­ Ghana</option>
+                        <option value="gr">ðŸ‡¬ðŸ‡· Greece</option>
+                        <option value="in">ðŸ‡®ðŸ‡³ India</option>
+                        <option value="id">ðŸ‡®ðŸ‡© Indonesia</option>
+                        <option value="it">ðŸ‡®ðŸ‡¹ Italy</option>
+                        <option value="jp">ðŸ‡¯ðŸ‡µ Japan</option>
+                        <option value="ke">ðŸ‡°ðŸ‡ª Kenya</option>
+                        <option value="mx">ðŸ‡²ðŸ‡½ Mexico</option>
+                        <option value="ng">ðŸ‡³ðŸ‡¬ Nigeria</option>
+                        <option value="nl">ðŸ‡³ðŸ‡± Netherlands</option>
+                        <option value="nz">ðŸ‡³ðŸ‡¿ New Zealand</option>
+                        <option value="no">ðŸ‡³ðŸ‡´ Norway</option>
+                        <option value="pk">ðŸ‡µðŸ‡° Pakistan</option>
+                        <option value="ph">ðŸ‡µðŸ‡­ Philippines</option>
+                        <option value="pl">ðŸ‡µðŸ‡± Poland</option>
+                        <option value="pt">ðŸ‡µðŸ‡¹ Portugal</option>
+                        <option value="ru">ðŸ‡·ðŸ‡º Russia</option>
+                        <option value="sa">ðŸ‡¸ðŸ‡¦ Saudi Arabia</option>
+                        <option value="sg">ðŸ‡¸ðŸ‡¬ Singapore</option>
+                        <option value="za">ðŸ‡¿ðŸ‡¦ South Africa</option>
+                        <option value="kr">ðŸ‡°ðŸ‡· South Korea</option>
+                        <option value="es">ðŸ‡ªðŸ‡¸ Spain</option>
+                        <option value="se">ðŸ‡¸ðŸ‡ª Sweden</option>
+                        <option value="ch">ðŸ‡¨ðŸ‡­ Switzerland</option>
+                        <option value="tz">ðŸ‡¹ðŸ‡¿ Tanzania</option>
+                        <option value="th">ðŸ‡¹ðŸ‡­ Thailand</option>
+                        <option value="tr">ðŸ‡¹ðŸ‡· Turkey</option>
+                        <option value="ug">ðŸ‡ºðŸ‡¬ Uganda</option>
+                        <option value="ua">ðŸ‡ºðŸ‡¦ Ukraine</option>
+                        <option value="ae">ðŸ‡¦ðŸ‡ª UAE</option>
+                        <option value="gb">ðŸ‡¬ðŸ‡§ United Kingdom</option>
+                        <option value="us">ðŸ‡ºðŸ‡¸ United States</option>
+                        <option value="vn">ðŸ‡»ðŸ‡³ Vietnam</option>
+                        <option value="zm">ðŸ‡¿ðŸ‡² Zambia</option>
+                        <option value="zw">ðŸ‡¿ðŸ‡¼ Zimbabwe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>I want to:</label>
+                    <div class="role-select">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="client" checked>
+                            <span>Hire for a project</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="freelancer">
+                            <span>Work as a freelancer</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+            <div class="modal-footer">
+                <p>Already have an account? <a href="#" onclick="switchModal('register', 'login')">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="post-job-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="hideModal('post-job')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Post a New Job</h2>
+            <form id="post-job-form" onsubmit="handlePostJob(event)">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" required placeholder="e.g., Full Stack Developer for E-commerce Site">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select required>
+                            <option value="">Select category</option>
+                            <option value="development">Web Development</option>
+                            <option value="design">Design & Creative</option>
+                            <option value="writing">Writing & Content</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="mobile">Mobile Development</option>
+                            <option value="data">Data Science</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget</label>
+                        <select required>
+                            <option value="">Select budget</option>
+                            <option value="micro">ETB 100 - ETB 500</option>
+                            <option value="small">ETB 500 - ETB 2,000</option>
+                            <option value="medium">ETB 2,000 - ETB 10,000</option>
+                            <option value="large">ETB 10,000+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location / Country</label>
+                        <select id="job-location" required>
+                            <option value="">Select location</option>
+                            <option value="remote">ðŸŒ Remote / Anywhere</option>
+                            <optgroup label="North America">
+                                <option value="us">ðŸ‡ºðŸ‡¸ United States</option>
+                                <option value="ca">ðŸ‡¨ðŸ‡¦ Canada</option>
+                                <option value="mx">ðŸ‡²ðŸ‡½ Mexico</option>
+                            </optgroup>
+                            <optgroup label="Europe">
+                                <option value="uk">ðŸ‡¬ðŸ‡§ United Kingdom</option>
+                                <option value="de">ðŸ‡©ðŸ‡ª Germany</option>
+                                <option value="fr">ðŸ‡«ðŸ‡· France</option>
+                                <option value="nl">ðŸ‡³ðŸ‡± Netherlands</option>
+                                <option value="es">ðŸ‡ªðŸ‡¸ Spain</option>
+                                <option value="it">ðŸ‡®ðŸ‡¹ Italy</option>
+                                <option value="ch">ðŸ‡¨ðŸ‡­ Switzerland</option>
+                                <option value="se">ðŸ‡¸ðŸ‡ª Sweden</option>
+                                <option value="no">ðŸ‡³ðŸ‡´ Norway</option>
+                                <option value="at">ðŸ‡¦ðŸ‡¹ Austria</option>
+                                <option value="dk">ðŸ‡©ðŸ‡° Denmark</option>
+                                <option value="pt">ðŸ‡µðŸ‡¹ Portugal</option>
+                                <option value="pl">ðŸ‡µðŸ‡± Poland</option>
+                                <option value="gr">ðŸ‡¬ðŸ‡· Greece</option>
+                                <option value="ua">ðŸ‡ºðŸ‡¦ Ukraine</option>
+                            </optgroup>
+                            <optgroup label="Africa">
+                                <option value="et">ðŸ‡ªðŸ‡¹ Ethiopia</option>
+                                <option value="eg">ðŸ‡ªðŸ‡¬ Egypt</option>
+                                <option value="ng">ðŸ‡³ðŸ‡¬ Nigeria</option>
+                                <option value="za">ðŸ‡¿ðŸ‡¦ South Africa</option>
+                                <option value="ke">ðŸ‡°ðŸ‡ª Kenya</option>
+                                <option value="gh">ðŸ‡¬ðŸ‡­ Ghana</option>
+                                <option value="tz">ðŸ‡¹ðŸ‡¿ Tanzania</option>
+                                <option value="ug">ðŸ‡ºðŸ‡¬ Uganda</option>
+                                <option value="zm">ðŸ‡¿ðŸ‡² Zambia</option>
+                                <option value="zw">ðŸ‡¿ðŸ‡¼ Zimbabwe</option>
+                            </optgroup>
+                            <optgroup label="Asia">
+                                <option value="in">ðŸ‡®ðŸ‡³ India</option>
+                                <option value="cn">ðŸ‡¨ðŸ‡³ China</option>
+                                <option value="jp">ðŸ‡¯ðŸ‡µ Japan</option>
+                                <option value="sg">ðŸ‡¸ðŸ‡¬ Singapore</option>
+                                <option value="kr">ðŸ‡°ðŸ‡· South Korea</option>
+                                <option value="id">ðŸ‡®ðŸ‡© Indonesia</option>
+                                <option value="ph">ðŸ‡µðŸ‡­ Philippines</option>
+                                <option value="th">ðŸ‡¹ðŸ‡­ Thailand</option>
+                                <option value="vn">ðŸ‡»ðŸ‡³ Vietnam</option>
+                                <option value="bd">ðŸ‡§ðŸ‡© Bangladesh</option>
+                                <option value="pk">ðŸ‡µðŸ‡° Pakistan</option>
+                            </optgroup>
+                            <optgroup label="Middle East">
+                                <option value="ae">ðŸ‡¦ðŸ‡ª UAE</option>
+                                <option value="sa">ðŸ‡¸ðŸ‡¦ Saudi Arabia</option>
+                                <option value="tr">ðŸ‡¹ðŸ‡· Turkey</option>
+                            </optgroup>
+                            <optgroup label="Oceania">
+                                <option value="au">ðŸ‡¦ðŸ‡º Australia</option>
+                                <option value="nz">ðŸ‡³ðŸ‡¿ New Zealand</option>
+                            </optgroup>
+                            <optgroup label="South America">
+                                <option value="br">ðŸ‡§ðŸ‡· Brazil</option>
+                                <option value="ar">ðŸ‡¦ðŸ‡· Argentina</option>
+                                <option value="co">ðŸ‡¨ðŸ‡´ Colombia</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Type</label>
+                        <select id="job-type" required>
+                            <option value="">Select type</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="part-time">Part-time</option>
+                            <option value="contract">Contract</option>
+                            <option value="one-time">One-time project</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="5" required placeholder="Describe your project requirements..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Required Skills</label>
+                    <input type="text" placeholder="e.g., React, Node.js, MongoDB (comma separated)">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Post Job</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="job-detail-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="hideModal('job-detail')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="job-detail-content">
+                <!-- Job details populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="hideModal('payment')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-credit-card"></i> Make Payment</h2>
+            <div id="payment-content">
+                <div class="payment-details">
+                    <div class="payment-recipient">
+                        <img id="payment-avatar" src="" alt="Recipient" class="payment-avatar">
+                        <div>
+                            <h4 id="payment-recipient-name">Freelancer Name</h4>
+                            <p id="payment-job-title">Job Title</p>
+                        </div>
+                    </div>
+                    <div class="payment-amount-section">
+                        <label>Payment Amount</label>
+                        <div class="amount-input-wrapper">
+                            <span class="currency">ETB</span>
+                            <input type="number" id="payment-amount" class="amount-input" placeholder="0.00" min="1" step="0.01">
+                        </div>
+                    </div>
+                    <div class="payment-milestone">
+                        <label>Milestone / Description</label>
+                        <input type="text" id="payment-milestone" placeholder="e.g., First Phase Completion">
+                    </div>
+                    <div class="payment-methods">
+                        <label>Select Payment Method</label>
+                        <div class="payment-method-options">
+                            <label class="payment-method-option">
+                                <input type="radio" name="payment_method" value="credit_card" checked>
+                                <div class="method-content">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Credit Card</span>
+                                </div>
+                            </label>
+                            <label class="payment-method-option">
+                                <input type="radio" name="payment_method" value="bank_transfer">
+                                <div class="method-content">
+                                    <i class="fas fa-university"></i>
+                                    <span>Bank Transfer</span>
+                                </div>
+                            </label>
+                            <label class="payment-method-option">
+                                <input type="radio" name="payment_method" value="paypal">
+                                <div class="method-content">
+                                    <i class="fab fa-paypal"></i>
+                                    <span>PayPal</span>
+                                </div>
+                            </label>
+                            <label class="payment-method-option">
+                                <input type="radio" name="payment_method" value="wallet">
+                                <div class="method-content">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>Wallet</span>
+                                    <small id="wallet-balance">(ETB 0.00)</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="payment-security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure payment processed with 256-bit encryption</span>
+                    </div>
+                    <button class="btn btn-primary btn-block btn-lg" onclick="processPayment()">
+                        <i class="fas fa-lock"></i> Pay Securely</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Modal -->
+    <div class="modal" id="wallet-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="hideModal('wallet')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-wallet"></i> My Wallet</h2>
+            <div id="wallet-content">
+                <div class="wallet-dashboard">
+                    <div class="wallet-balance-card">
+                        <div class="balance-section">
+                            <span class="balance-label">Available Balance</span>
+                            <span class="balance-amount" id="available-balance">ETB 0.00</span>
+                        </div>
+                        <div class="balance-section held">
+                            <span class="balance-label">In Escrow</span>
+                            <span class="balance-amount" id="held-balance">ETB 0.00</span>
+                        </div>
+                        <div class="wallet-actions">
+                            <button class="btn btn-primary" onclick="showDepositForm()">
+                                <i class="fas fa-plus"></i> Add Funds</button>
+                            <button class="btn btn-outline" onclick="showWithdrawForm()">
+                                <i class="fas fa-arrow-down"></i> Withdraw</button>
+                        </div>
+                    </div>
+                    <div class="wallet-transactions">
+                        <h3>Recent Transactions</h3>
+                        <div id="transactions-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit/Withdraw Modal -->
+    <div class="modal" id="fund-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal('fund')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 id="fund-action-title">Add Funds</h2>
+            <form id="fund-form" onsubmit="handleFundAction(event)">
+                <div class="form-group">
+                    <label>Amount (ETB)</label>
+                    <div class="amount-input-wrapper">
+                        <span class="currency">ETB </span>
+                        <input type="number" id="fund-amount" class="amount-input" placeholder="0.00" min="10" step="0.01" required>
+                    </div>
+                    <small class="form-hint">Minimum ETB 10.00</small>
+                </div>
+                <div class="form-group" id="fund-method-group">
+                    <label>Payment Method</label>
+                    <select id="fund-method" class="form-select">
+                        <option value="credit_card">Credit Card</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="paypal">PayPal</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="fund-submit-btn">
+                    Add Funds
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Apply for Job Modal -->
+    <div class="modal" id="apply-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="hideModal('apply')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-paper-plane"></i> Apply for Job</h2>
+            <div class="apply-job-info">
+                <h4 id="apply-job-title">Job Title</h4>
+                <p class="apply-job-budget" id="apply-job-budget">Budget: ETB 0 - 0</p>
+            </div>
+            <form id="apply-form" onsubmit="event.preventDefault(); submitApplication();">
+                <div class="form-group">
+                    <label>Cover Letter <span class="required">*</span></label>
+                    <textarea id="apply-cover-letter" rows="6" required 
+                        placeholder="Introduce yourself and explain why you're a great fit for this job. Describe your relevant experience, skills, and approach to completing this project..."></textarea>
+                    <small class="form-hint">Be specific about your experience with similar projects</small>
+                </div>
+                <div class="form-group">
+                    <label>Your Proposed Budget (Optional)</label>
+                    <div class="amount-input-wrapper">
+                        <span class="currency">ETB </span>
+                        <input type="number" id="apply-budget" class="amount-input" placeholder="0.00" min="1" step="0.01">
+                    </div>
+                    <small class="form-hint">Leave empty to accept client's budget</small>
+                </div>
+                <!-- Payment Option for Application -->
+                <div class="form-group payment-option-section">
+                    <label>
+                        <i class="fas fa-credit-card"></i> Payment Option
+                    </label>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="application_payment" value="none" checked>
+                            <div class="payment-option-content">
+                                <span class="option-title">Apply Only</span>
+                                <span class="option-desc">No payment now</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="application_payment" value="escrow">
+                            <div class="payment-option-content">
+                                <span class="option-title">Pay to Escrow</span>
+                                <span class="option-desc">Secure payment held</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Escrow Payment Amount (shown when selected) -->
+                <div class="form-group escrow-amount-section" id="escrow-amount-section" style="display: none;">
+                    <label>Escrow Amount</label>
+                    <div class="amount-input-wrapper">
+                        <span class="currency">ETB </span>
+                        <input type="number" id="escrow-amount" class="amount-input" placeholder="0.00" min="50" step="0.01">
+                    </div>
+                    <small class="form-hint">Minimum ETB 50. Funds held securely until job completion</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" required>
+                        I agree to the terms and can complete this job as described
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    <i class="fas fa-paper-plane"></i> Submit Application</button>
+                
+                <!-- OR Pay Directly Button -->
+                <div class="or-divider">
+                    <span>OR</span>
+                </div>
+                <button type="button" class="btn btn-success btn-block" onclick="payAndApply()">
+                    <i class="fas fa-credit-card"></i> Pay Now & Apply (ETB 50 Application Fee)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Applications Modal -->
+    <div class="modal" id="applications-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="hideModal('applications')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-briefcase"></i> My Applications</h2>
+            <div id="applications-list">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="hideAllModals()"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
